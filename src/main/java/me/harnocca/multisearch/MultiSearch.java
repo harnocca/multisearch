@@ -68,7 +68,7 @@ public class MultiSearch {
         ClientPacketListener packet = mc.getConnection();
         if (packet != null && reloaded) {
             packet.updateSearchTrees(); // This ensures the updated search results are applied
-            LOGGER.info("Updated Recipe");
+            LOGGER.info("Updated search trees");
         }
     }
 

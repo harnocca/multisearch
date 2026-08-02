@@ -130,8 +130,9 @@ public final class LocaleLoader {
 
         Optional<Resource> resource = rm.getResource(file);
         if (resource.isEmpty()) {
-            MultiSearch.LOGGER.error(
-                    "Failed to retrieve locale {}:{}.",
+            // Most mods don't ship every language, so this is expected rather than an error.
+            MultiSearch.LOGGER.debug(
+                    "Mod {} has no locale {}.",
                     namespace,
                     locale);
             return false;

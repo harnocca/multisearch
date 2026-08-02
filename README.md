@@ -1,21 +1,26 @@
 # MultiSearch
 
-Search crafting recipes in multiple languages.
+![Minecraft](https://img.shields.io/badge/Minecraft-1.21.1-green?style=flat-square)
+![NeoForge](https://img.shields.io/badge/NeoForge-21.1.247%2B-blue?style=flat-square)
+![License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)
+
+Search the recipe book and the creative inventory from **any language**.
 
 Minecraft's item search only matches names in your current game language. MultiSearch
 indexes item and block names from **every language you configure**, so you can look
 things up in another language without ever switching your game's language setting.
 
+> **Client-side only** — no server-side install needed, works on any server.
+
 ## Features
 
-- Search for items in the creative inventory and recipe book using names from any
-  configured language
+- Search recipe book and creative inventory using names from any configured language
 - Your current game language is always indexed automatically
 - Configure extra languages in-game via the NeoForge config screen — search results
   update live when you save
 - Memory-friendly: only `item.*` and `block.*` translation keys are loaded, the rest
   of each language file is ignored
-- Client-side only — no server-side install needed
+- No server-side install needed — works on any server
 
 ## Requirements
 
@@ -32,13 +37,15 @@ things up in another language without ever switching your game's language settin
 
 ## Configuration
 
-The `langs` option lists the language codes to index. It defaults to `["en_US"]`.
+The `langs` option lists the language codes to index. It defaults to `["en_us"]`.
 
 ```toml
-langs = ["en_US", "zh_cn"]
+langs = ["en_us", "zh_cn"]
 ```
 
-Every entry you put in the game config menu must match an existing `lang/<code>.json` file, so `zh_cn` works but a made-up code like `zz_zz` will be rejected. The currently selected game language is always included, even if it isn't in the list.
+Every entry you put in the game config menu must match an existing `lang/<code>.json`
+file, so `zh_cn` works but a made-up code like `zz_zz` will be rejected. The currently
+selected game language is always included, even if it isn't in the list.
 
 ## Building from source
 

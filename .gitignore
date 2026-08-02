@@ -2,7 +2,6 @@
 .gradle
 build/
 !gradle/wrapper/gradle-wrapper.jar
-!**/src/**/build/
 
 ### IntelliJ IDEA ###
 .idea/
@@ -10,7 +9,6 @@ build/
 *.iml
 *.ipr
 out/
-!**/src/**/out/
 
 .run/
 
@@ -24,7 +22,6 @@ out/
 .springBeans
 .sts4-cache
 bin/
-!**/src/**/bin/
 
 ### VS Code ###
 .vscode/
@@ -34,7 +31,4 @@ bin/
 
 ### Minecraft Modding ###
 run/
-!**/src/**/run/
 **/src/generated/**/.cache/
-repo/
-!**/src/**/repo/

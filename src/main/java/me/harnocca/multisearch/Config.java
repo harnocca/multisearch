@@ -12,7 +12,7 @@ public class Config {
 
     // a list of strings that are treated as resource locations for languages
     public static final ModConfigSpec.ConfigValue<List<? extends String>> LANGS = BUILDER
-            .comment("A list of languages to be able to search craft in.")
+            .comment("A list of languages to be able to search in.")
             .defineListAllowEmpty("langs", List.of("en_us"), () -> "", Config::validateLang);
 
     static final ModConfigSpec SPEC = BUILDER.build();
