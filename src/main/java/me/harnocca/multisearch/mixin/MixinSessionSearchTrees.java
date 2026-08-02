@@ -3,13 +3,18 @@ package me.harnocca.multisearch.mixin;
 import java.util.stream.Stream;
 
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import me.harnocca.multisearch.MultiSearch;
+import me.harnocca.multisearch.util.TooltipParser;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.multiplayer.SessionSearchTrees;
-import net.minecraft.world.item.*;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 
 @Mixin(SessionSearchTrees.class)
 public class MixinSessionSearchTrees {
@@ -25,9 +30,12 @@ public class MixinSessionSearchTrees {
     @Inject(method = "getTooltipLines", at = @At("HEAD"), cancellable = true)
     private static void multisearch$replaceTooltipLines(Stream<ItemStack> items, Item.TooltipContext context,
             TooltipFlag tooltipFlag, CallbackInfoReturnable<Stream<String>> cir) {
-        cir.setReturnValue(items.map(ItemStack::getDescriptionId)
-                .flatMap(id -> MultiSearch.allTranslationsFor(id).stream())
-                .filter(text -> !text.isEmpty()));
+                cir.setReturnValue(
+                    items.<Component>flatMap(i -> i.getTooltipLines(context, null, tooltipFlag).stream())
+                    .flatMap(t -> TooltipParser.allTranslationsFor(t, MultiSearch.getLocaleLoader()).stream())
+                    .map(ChatFormatting::stripFormatting)
+                    .filter(s -> !s.isEmpty())
+                );
     }
 
 }

@@ -1,11 +1,16 @@
 package me.harnocca.multisearch.util;
 
-import com.google.gson.Gson;
-import com.google.gson.reflect.TypeToken;
 import java.io.BufferedReader;
 import java.io.IOException;
-import java.util.*;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.Map.Entry;
+import java.util.Optional;
+
+import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
+
 import me.harnocca.multisearch.Config;
 import me.harnocca.multisearch.MultiSearch;
 import net.minecraft.client.Minecraft;
@@ -21,8 +26,6 @@ public final class LocaleLoader {
     private Map<String, String> fallback;
     private final List<String> mods;
     private static final Gson GSON = new Gson();
-    public static final String FALLBACK_LOCALE = "en_us";
-    private static final String EMPTY = "";
 
     public LocaleLoader() {
         localeMap = new HashMap<>();
@@ -31,7 +34,7 @@ public final class LocaleLoader {
                 .getMods()
                 .stream()
                 .map(IModInfo::getModId)
-                .filter(c -> !c.equals(MultiSearch.MODID)) // We don't load ourselves since we don't have item entries
+                .filter(c -> !c.equals(Constants.MODID)) // We don't load ourselves since we don't have item entries
                 .toList();
     }
 
@@ -80,9 +83,9 @@ public final class LocaleLoader {
                 Map.of());
         if (!translation.containsKey(key)) {
             MultiSearch.LOGGER.debug("Missing: {}, falling back!", key);
-            return fallback.getOrDefault(key, EMPTY);
+            return fallback.getOrDefault(key, Constants.EMPTY);
         }
-        return translation.getOrDefault(key, EMPTY);
+        return translation.getOrDefault(key, Constants.EMPTY);
     }
 
     /**
@@ -146,11 +149,7 @@ public final class LocaleLoader {
 
             for (Entry<String, String> entry : lang.entrySet()) {
                 String key = entry.getKey();
-                // Only adds entries related to items, this saves RAM and makes stuff ever so
-                // slightly faster
-                if (key.startsWith("item.") || key.startsWith("block.")) {
-                    translation.put(key, entry.getValue());
-                }
+                if (!shouldSkip(key)) translation.put(key, entry.getValue());
             }
             MultiSearch.LOGGER.debug("Loaded {}:{}.", namespace, locale);
             MultiSearch.LOGGER.debug(
@@ -175,8 +174,8 @@ public final class LocaleLoader {
     private boolean loadFallback(ResourceManager rm) {
         if (!fallback.isEmpty())
             return false;
-        if (localeMap.containsKey(FALLBACK_LOCALE)) {
-            fallback = localeMap.get(FALLBACK_LOCALE);
+        if (localeMap.containsKey(Constants.FALLBACK_LOCALE)) {
+            fallback = localeMap.get(Constants.FALLBACK_LOCALE);
             return true;
         }
         boolean loadedAtAll = false;
@@ -184,7 +183,7 @@ public final class LocaleLoader {
             if (loadLocaleByNamespaceToMap(
                     rm,
                     mod,
-                    FALLBACK_LOCALE,
+                    Constants.FALLBACK_LOCALE,
                     fallback) &&
                     !loadedAtAll)
                 loadedAtAll = true;
@@ -219,5 +218,13 @@ public final class LocaleLoader {
                 .getSelected();
         // This should always lazy load
         return loadLocale(rm, current, false);
+    }
+
+    private boolean shouldSkip(String key) {
+        if (Config.LOAD_ALL_ENTRIES.get()) return true;
+        for (String prefix : Constants.SKIP_PREFIXES) {
+            if (key.startsWith(prefix)) return true;
+        }
+        return false;
     }
 }
