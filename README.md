@@ -15,13 +15,13 @@ things up in another language without ever switching your game's language settin
 ## Features
 
 - Search recipe book and creative inventory using item and block names from any configured language
-- Full tooltip text stays searchable in your current language, just like vanilla
+- Full tooltip text stays searchable, just like vanilla
 - Stays true to vanilla search logic, so matching and ordering are unchanged
 - Covers modded content — names are indexed from the game *and* every installed mod
 - Your current game language is always indexed automatically
 - Configure extra languages in-game via the NeoForge config screen — search results
   update live when you save
-- Memory-friendly: bulky UI/system translation categories are skipped (configurable)
+- Memory-friendly: bulky UI/system translation categories are skipped as they normally don't go in item tooltips (configurable)
 - No server-side install needed — works on any server
 
 ## Requirements

@@ -4,6 +4,8 @@
   "multisearch.configuration.section.multisearch.common.toml.title": "MultiSearch Configs",
   "multisearch.configuration.langs": "Languages",
   "multisearch.configuration.langs.tooltip": "A list of languages to be able to search in.",
-  "multisearch.configuration.loadAllEntries": "Load All Entries",
-  "multisearch.configuration.loadAllEntries.tooltip": "Whether or not to load all entries, off is suggested for better performance."
+  "multisearch.configuration.load_all_entries": "Load All Entries",
+  "multisearch.configuration.load_all_entries.tooltip": "Whether or not to load all entries, off is suggested for better performance.",
+  "multisearch.configuration.force_list": "Force List",
+  "multisearch.configuration.force_list.tooltip": "When true, only the languages listed above are loaded into the search cache. "
 }

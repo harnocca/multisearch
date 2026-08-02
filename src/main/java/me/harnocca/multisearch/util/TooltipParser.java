@@ -3,6 +3,8 @@ package me.harnocca.multisearch.util;
 import java.util.ArrayList;
 import java.util.IllegalFormatException;
 import java.util.List;
+
+import me.harnocca.multisearch.Config;
 import me.harnocca.multisearch.MultiSearch;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
@@ -41,9 +43,10 @@ public class TooltipParser {
      */
     public static List<String> allTranslationsFor(Component key, LocaleLoader ll) {
         List<String> all = new ArrayList<String>();
-        all.add(key.getString()); // Load the current locale
+        if (!MultiSearch.getConfig().forceList())
+            all.add(key.getString()); // Load the current locale
         for (String locale : ll.locales()) {
-            if (locale.equals(Minecraft.getInstance().getLanguageManager().getSelected()))
+            if (locale.equals(Minecraft.getInstance().getLanguageManager().getSelected()) && !MultiSearch.getConfig().forceList())
                 continue;
             all.addAll(extractTexts(key, locale, ll));
         }
@@ -72,7 +75,6 @@ public class TooltipParser {
         }
 
         try {
-            format.formatted(resolved);
             return String.format(format, resolved);
         } catch (IllegalFormatException e) {
             MultiSearch.LOGGER.debug("Failed to format: {}", format, e);

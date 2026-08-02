@@ -19,7 +19,12 @@ public class Config {
     // Whether or not to load all entries
     public static final ModConfigSpec.ConfigValue<Boolean> LOAD_ALL_ENTRIES = BUILDER
             .comment("Whether or not to load all entries, off is suggested for better performance.")
-            .define("loadAllEntries", false);
+            .define("load_all_entries", false);
+
+    public static final ModConfigSpec.ConfigValue<Boolean> FORCE_LIST = BUILDER
+            .comment("When true, only the languages listed above are loaded into the search cache. " +
+                    "When false, the currently selected game language is always included automatically.")
+            .define("force_list", false);
 
     static final ModConfigSpec SPEC = BUILDER.build();
 
@@ -43,9 +48,9 @@ public class Config {
         return !manager.getResource(lang).isEmpty();
     }
 
-    public record Snapshot(List<? extends String> langs, boolean loadAllEntries) {
+    public record Snapshot(List<? extends String> langs, boolean loadAllEntries, boolean forceList) {
         public Snapshot() {
-            this(LANGS.get(), LOAD_ALL_ENTRIES.get());
+            this(LANGS.get(), LOAD_ALL_ENTRIES.get(), FORCE_LIST.get());
         }
     }
 

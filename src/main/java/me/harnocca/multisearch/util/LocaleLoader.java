@@ -39,8 +39,7 @@ public final class LocaleLoader {
     }
 
     /**
-     * Loads all locales, including the currently active one though it not be
-     * written in the config file.
+     * Loads all locales, excluding the active one unless specified.
      */
     public boolean loadAllLocales(ResourceManager rm, boolean clear) {
         boolean loadedAtAll = false;
@@ -49,11 +48,11 @@ public final class LocaleLoader {
             fallback.clear();
             loadedAtAll = true;
         }
-        List<? extends String> list = Config.LANGS.get();
+        List<? extends String> list = MultiSearch.getConfig().langs();
         for (String locale : list) {
             locale = locale.toLowerCase();
             // Skip the selected language because we can just use the vanilla methods.
-            if (locale.equals(Minecraft.getInstance().getLanguageManager().getSelected()))
+            if (locale.equals(Minecraft.getInstance().getLanguageManager().getSelected()) && !MultiSearch.getConfig().forceList())
                 continue;
             boolean loadedOne = loadLocale(rm, locale, false);
             if (!loadedAtAll && loadedOne)
@@ -96,7 +95,7 @@ public final class LocaleLoader {
         String current = Minecraft.getInstance()
                 .getLanguageManager()
                 .getSelected();
-        List<String> langs = Config.LANGS.get()
+        List<String> langs = MultiSearch.getConfig().langs()
                 .stream()
                 .map(String::toLowerCase)
                 .toList();
@@ -214,7 +213,7 @@ public final class LocaleLoader {
     }
 
     private boolean shouldSkip(String key) {
-        if (Config.LOAD_ALL_ENTRIES.get())
+        if (MultiSearch.getConfig().loadAllEntries())
             return false;
         for (String prefix : Constants.SKIP_PREFIXES) {
             if (key.startsWith(prefix))

@@ -26,7 +26,7 @@ import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 public class MultiSearch {
 
     public static final Logger LOGGER = LogUtils.getLogger();
-    public static final LocaleLoader localeLoader = new LocaleLoader();
+    private static final LocaleLoader localeLoader = new LocaleLoader();
     // This ensures we access stuff after they're properly loaded
     private static boolean initialized = false;
     private static Config.Snapshot snapshot;
@@ -46,6 +46,12 @@ public class MultiSearch {
         return localeLoader;
     }
 
+    public static Config.Snapshot getConfig() {
+        if (snapshot == null) // This should never happen but nevertheless
+            snapshot = new Config.Snapshot();
+        return snapshot;
+    }
+
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
         LOGGER.info("Setting up MultiSearch...");
@@ -54,9 +60,6 @@ public class MultiSearch {
     @SubscribeEvent
     public static void onConfigReload(ModConfigEvent.Reloading event) {
         if (!initialized) {
-            localeLoader.loadAllLocales(Minecraft.getInstance().getResourceManager(), false);
-            initialized = true;
-            snapshot = new Config.Snapshot();
             return;
         }
 
@@ -86,6 +89,10 @@ public class MultiSearch {
     @SubscribeEvent
     public static void onRegisterClientReloadListeners(RegisterClientReloadListenersEvent event) {
         event.registerReloadListener((ResourceManagerReloadListener) rm -> {
+            // This is triggered when the resource is first loaded. That's when we load all
+            // our locales for the first time.
+            snapshot = new Config.Snapshot();
+            initialized = true;
             // Because a resourcepack could add in additional / different translations, we
             // need to clear the map first.
             localeLoader.loadAllLocales(rm, true);
