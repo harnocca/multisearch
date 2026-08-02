@@ -2,6 +2,7 @@ package me.harnocca.multisearch;
 
 import java.util.*;
 
+import me.harnocca.multisearch.util.Constants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -13,7 +14,12 @@ public class Config {
     // a list of strings that are treated as resource locations for languages
     public static final ModConfigSpec.ConfigValue<List<? extends String>> LANGS = BUILDER
             .comment("A list of languages to be able to search in.")
-            .defineListAllowEmpty("langs", List.of("en_us"), () -> "", Config::validateLang);
+            .defineListAllowEmpty("langs", List.of("en_us"), () -> Constants.EMPTY, Config::validateLang);
+
+    // Whether or not to load all entries
+    public static final ModConfigSpec.ConfigValue<Boolean> LOAD_ALL_ENTRIES = BUILDER
+            .comment("Whether or not to load all entries, off is suggested for better performance.")
+            .define("loadAllEntries", false);
 
     static final ModConfigSpec SPEC = BUILDER.build();
 
@@ -23,7 +29,7 @@ public class Config {
     public static boolean validateLang(Object obj) {
         if (!(obj instanceof String str))
             return false;
-        if (!MultiSearch.isLoaded()) {
+        if (!MultiSearch.isInitialized()) {
             return str.matches("[a-zA-Z_]+");
         }
         Minecraft mc = Minecraft.getInstance();

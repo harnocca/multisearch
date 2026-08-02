@@ -1,6 +1,9 @@
 {
-  "multisearch.configuration.title": "MultiSearch配置",
-  "multisearch.configuration.section.multisearch.common.toml": "MultiSearch配置",
-  "multisearch.configuration.section.multisearch.common.toml.title": "MultiSearch配置",
-  "multisearch.configuration.langs": "语言"
+  "multisearch.configuration.title": "MultiSearch 配置",
+  "multisearch.configuration.section.multisearch.common.toml": "MultiSearch 配置",
+  "multisearch.configuration.section.multisearch.common.toml.title": "MultiSearch 配置",
+  "multisearch.configuration.langs": "语言",
+  "multisearch.configuration.langs.tooltip": "可以用于搜索的语言",
+  "multisearch.configuration.loadAllEntries": "加载所有条目",
+  "multisearch.configuration.loadAllEntries.tooltip": "是否加载所有条目，建议关闭以获得更好的性能。"
 }

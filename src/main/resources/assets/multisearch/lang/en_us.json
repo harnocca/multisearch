@@ -2,5 +2,8 @@
   "multisearch.configuration.title": "MultiSearch Configs",
   "multisearch.configuration.section.multisearch.common.toml": "MultiSearch Configs",
   "multisearch.configuration.section.multisearch.common.toml.title": "MultiSearch Configs",
-  "multisearch.configuration.langs": "Languages"
+  "multisearch.configuration.langs": "Languages",
+  "multisearch.configuration.langs.tooltip": "A list of languages to be able to search in.",
+  "multisearch.configuration.loadAllEntries": "Load All Entries",
+  "multisearch.configuration.loadAllEntries.tooltip": "Whether or not to load all entries, off is suggested for better performance."
 }
