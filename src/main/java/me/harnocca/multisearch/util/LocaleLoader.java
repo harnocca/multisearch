@@ -52,15 +52,14 @@ public final class LocaleLoader {
         List<? extends String> list = Config.LANGS.get();
         for (String locale : list) {
             locale = locale.toLowerCase();
+            // Skip the selected language because we can just use the vanilla methods.
+            if (locale.equals(Minecraft.getInstance().getLanguageManager().getSelected()))
+                continue;
             boolean loadedOne = loadLocale(rm, locale, false);
             if (!loadedAtAll && loadedOne)
                 loadedAtAll = true;
             if (loadedOne)
                 MultiSearch.LOGGER.info("Loaded locale: {}", locale);
-        }
-        if (loadCurrent(rm)) {
-            loadedAtAll = true;
-            MultiSearch.LOGGER.info("Loaded current locale.");
         }
 
         if (loadFallback(rm)) {
@@ -133,7 +132,8 @@ public final class LocaleLoader {
 
         Optional<Resource> resource = rm.getResource(file);
         if (resource.isEmpty()) {
-            // Most mods don't ship every language, so this is expected rather than an error.
+            // Most mods don't ship every language, so this is expected rather than an
+            // error.
             MultiSearch.LOGGER.debug(
                     "Mod {} has no locale {}.",
                     namespace,
@@ -149,7 +149,8 @@ public final class LocaleLoader {
 
             for (Entry<String, String> entry : lang.entrySet()) {
                 String key = entry.getKey();
-                if (!shouldSkip(key)) translation.put(key, entry.getValue());
+                if (!shouldSkip(key))
+                    translation.put(key, entry.getValue());
             }
             MultiSearch.LOGGER.debug("Loaded {}:{}.", namespace, locale);
             MultiSearch.LOGGER.debug(
@@ -212,18 +213,12 @@ public final class LocaleLoader {
         return loadedAtAll;
     }
 
-    private boolean loadCurrent(ResourceManager rm) {
-        String current = Minecraft.getInstance()
-                .getLanguageManager()
-                .getSelected();
-        // This should always lazy load
-        return loadLocale(rm, current, false);
-    }
-
     private boolean shouldSkip(String key) {
-        if (Config.LOAD_ALL_ENTRIES.get()) return true;
+        if (Config.LOAD_ALL_ENTRIES.get())
+            return true;
         for (String prefix : Constants.SKIP_PREFIXES) {
-            if (key.startsWith(prefix)) return true;
+            if (key.startsWith(prefix))
+                return true;
         }
         return false;
     }

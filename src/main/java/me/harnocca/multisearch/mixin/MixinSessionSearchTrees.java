@@ -30,12 +30,11 @@ public class MixinSessionSearchTrees {
     @Inject(method = "getTooltipLines", at = @At("HEAD"), cancellable = true)
     private static void multisearch$replaceTooltipLines(Stream<ItemStack> items, Item.TooltipContext context,
             TooltipFlag tooltipFlag, CallbackInfoReturnable<Stream<String>> cir) {
-                cir.setReturnValue(
-                    items.<Component>flatMap(i -> i.getTooltipLines(context, null, tooltipFlag).stream())
-                    .flatMap(t -> TooltipParser.allTranslationsFor(t, MultiSearch.getLocaleLoader()).stream())
-                    .map(ChatFormatting::stripFormatting)
-                    .filter(s -> !s.isEmpty())
-                );
+        cir.setReturnValue(
+                items.<Component>flatMap(i -> i.getTooltipLines(context, null, tooltipFlag).stream())
+                        .flatMap(t -> TooltipParser.allTranslationsFor(t, MultiSearch.getLocaleLoader()).stream())
+                        .map(ChatFormatting::stripFormatting)
+                        .filter(s -> !s.isEmpty()));
     }
 
 }
