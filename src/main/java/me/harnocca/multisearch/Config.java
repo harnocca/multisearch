@@ -43,4 +43,10 @@ public class Config {
         return !manager.getResource(lang).isEmpty();
     }
 
+    public record Snapshot(List<? extends String> langs, boolean loadAllEntries) {
+        public Snapshot() {
+            this(LANGS.get(), LOAD_ALL_ENTRIES.get());
+        }
+    }
+
 }

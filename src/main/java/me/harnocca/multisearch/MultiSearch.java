@@ -29,6 +29,7 @@ public class MultiSearch {
     public static final LocaleLoader localeLoader = new LocaleLoader();
     // This ensures we access stuff after they're properly loaded
     private static boolean initialized = false;
+    private static Config.Snapshot snapshot;
 
     public MultiSearch(ModContainer container) {
         container.registerConfig(Type.CLIENT, Config.SPEC);
@@ -48,25 +49,34 @@ public class MultiSearch {
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
         LOGGER.info("Setting up MultiSearch...");
-        localeLoader.loadAllLocales(Minecraft.getInstance().getResourceManager(), false);
-        initialized = true;
     }
 
     @SubscribeEvent
     public static void onConfigReload(ModConfigEvent.Reloading event) {
-        if (!initialized)
+        if (!initialized) {
+            localeLoader.loadAllLocales(Minecraft.getInstance().getResourceManager(), false);
+            initialized = true;
+            snapshot = new Config.Snapshot();
             return;
+        }
 
-        // Clearing since we might be deleting other locales
+        Config.Snapshot old = snapshot;
+        snapshot = new Config.Snapshot();
+
         boolean cleared = localeLoader.clearUnused();
-        if (cleared)
-            MultiSearch.LOGGER.info("Cleared locale.");
 
+        if (cleared) {
+            MultiSearch.LOGGER.info("Cleared locale.");
+        }
+
+        boolean shouldClear = old.loadAllEntries() != snapshot.loadAllEntries();
         Minecraft mc = Minecraft.getInstance();
-        boolean reloaded = localeLoader.loadAllLocales(mc.getResourceManager(), false) || cleared;
+        boolean reloaded = localeLoader.loadAllLocales(mc.getResourceManager(), shouldClear) || cleared;
+
         if (reloaded)
             LOGGER.info("Reloaded Locales");
         ClientPacketListener packet = mc.getConnection();
+
         if (packet != null && reloaded) {
             packet.updateSearchTrees(); // This ensures the updated search results are applied
             LOGGER.info("Updated search trees");
