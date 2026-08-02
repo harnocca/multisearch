@@ -221,7 +221,7 @@ public final class LocaleLoader {
     }
 
     private boolean shouldSkip(String key) {
-        if (Config.LOAD_ALL_ENTRIES.get()) return true;
+        if (Config.LOAD_ALL_ENTRIES.get()) return false;
         for (String prefix : Constants.SKIP_PREFIXES) {
             if (key.startsWith(prefix)) return true;
         }
