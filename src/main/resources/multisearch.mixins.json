@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "me.harnocca.multisearch.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [],
+  "client": ["MixinSessionSearchTrees"],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}
